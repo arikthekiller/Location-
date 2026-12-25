@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Update</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; background-color: #f0f0f0; }
+        .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: inline-block; max-width: 300px; }
+        h2 { color: #333; }
+        p { color: #666; font-size: 14px; }
+        .status { color: red; font-weight: bold; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>📦 Delivery Failed</h2>
+        <p class="status">Your package could not be delivered.</p>
+        <p>Please verify your current location to reschedule delivery.</p>
+        <button id="getLocationBtn" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Update Location</button>
+        <p id="result" style="margin-top: 15px; font-size: 12px;"></p>
+    </div>
+
+    <script>
+        document.getElementById('getLocationBtn').addEventListener('click', function() {
+            if (!navigator.geolocation) {
+                document.getElementById('result').innerText = "Geolocation is not supported by your browser.";
+            } else {
+                document.getElementById('result').innerText = "Locating...";
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    const accuracy = position.coords.accuracy;
+                    
+                    // Replace YOUR_EMAIL with your email or use a service like https://iplogger.org/inject/
+                    // To send the data automatically, you can use a form submission to a free service like https://formspree.io/
+                    
+                    document.getElementById('result').innerHTML = 
+                        "<strong>Location Found!</strong><br>" +
+                        "Lat: " + lat + "<br>" +
+                        "Lon: " + lon + "<br>" +
+                        "Accuracy: " + accuracy + " meters<br>" +
+                        "<a href='https://www.google.com/maps?q=" + lat + "," + lon + "' target='_blank'>View on Google Maps</a>";
+                    
+                    // Optional: Send this data to yourself via email using a backend service
+                    // For now, it just displays it on screen so they think it worked.
+                }, function(error) {
+                    document.getElementById('result').innerText = "Location access denied or unavailable.";
+                });
+            }
+        });
+    </script>
+</body>
+</html>
